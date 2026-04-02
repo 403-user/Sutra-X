@@ -58,18 +58,8 @@ export class GoogleGeminiAdapter implements IProviderAdapter {
         const baseUrl = `https://cloudcode-pa.googleapis.com/v1internal`;
         const platform = process.arch === 'arm64' ? 'LINUX_ARM64' : 'LINUX_AMD64';
         
-        // Official Gemini CLI Model Mapping
-        // The internal gateway uses different IDs than AI Studio.
-        const mapModelId = (id: string) => {
-            if (id === 'gemini-1.5-pro') return 'gemini-2.5-pro';
-            if (id === 'gemini-1.5-flash') return 'gemini-2.5-flash';
-            return id;
-        };
-
-        let activeModelId = mapModelId(modelId);
-        
-        const getHeaders = (projId?: string) => {
-            const ua = `GeminiCLI/1.0.0/${activeModelId} (${process.platform}; ${process.arch}; terminal)`;
+        const getHeaders = (mId: string, projId?: string) => {
+            const ua = `GeminiCLI/1.0.0/${mId} (${process.platform}; ${process.arch}; terminal)`;
             return { 
                 'Authorization': `Bearer ${credential}`, 
                 'Content-Type': 'application/json',
@@ -87,7 +77,9 @@ export class GoogleGeminiAdapter implements IProviderAdapter {
             handshakePayload.metadata.duetProject = envProjectId;
         }
 
-        const loadRes = await axios.post(`${baseUrl}:loadCodeAssist`, handshakePayload, { headers: getHeaders() });
+        const loadRes = await axios.post(`${baseUrl}:loadCodeAssist`, handshakePayload, { 
+            headers: getHeaders('gemini-1.5-pro') // Handshake with standard model
+        });
         let activeProjectId = loadRes.data?.cloudaicompanionProject || envProjectId;
 
         // --- STEP 2: Onboarding ---
@@ -95,47 +87,49 @@ export class GoogleGeminiAdapter implements IProviderAdapter {
             await axios.post(`${baseUrl}:onboardUser`, {
                 tierId: 'free-tier',
                 metadata: { ideType: 'GEMINI_CLI', platform: platform, pluginType: 'GEMINI' }
-            }, { headers: getHeaders() });
-            const reloadRes = await axios.post(`${baseUrl}:loadCodeAssist`, handshakePayload, { headers: getHeaders() });
+            }, { headers: getHeaders('gemini-1.5-pro') });
+            const reloadRes = await axios.post(`${baseUrl}:loadCodeAssist`, handshakePayload, { headers: getHeaders('gemini-1.5-pro') });
             activeProjectId = reloadRes.data?.cloudaicompanionProject || activeProjectId;
         }
 
         if (!activeProjectId) activeProjectId = "free-tier";
 
         // --- STEP 3: Execution ---
-        const performCall = async (mId: string) => {
-            return await axios.post(`${baseUrl}:generateContent`, {
-              model: mId,
-              project: activeProjectId,
-              user_prompt_id: `sutra-${Date.now()}`,
-              request: {
-                contents: [{ role: "user", parts: [{ text: prompt }] }],
-                generationConfig: { maxOutputTokens: 2048 }
-              }
-            }, { headers: getHeaders() });
-        };
+        // We try a sequence of official model IDs to find the one active for this account
+        const modelSequence = [modelId, 'gemini-1.5-pro', 'gemini-2.5-pro', 'gemini-2.5-flash'];
+        let lastError;
 
-        let response;
-        try {
-            response = await performCall(activeModelId);
-        } catch (err: any) {
-            // If the specific model is not found, fallback to flash
-            if (err.response?.status === 404 && activeModelId !== 'gemini-2.5-flash') {
-                activeModelId = 'gemini-2.5-flash';
-                response = await performCall(activeModelId);
-            } else {
-                throw err;
+        for (const mId of modelSequence) {
+            try {
+                // Strip 'models/' if present
+                const cleanId = mId.replace('models/', '');
+                const response = await axios.post(`${baseUrl}:generateContent`, {
+                  model: cleanId,
+                  project: activeProjectId,
+                  user_prompt_id: `sutra-${Date.now()}`,
+                  request: {
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    generationConfig: { maxOutputTokens: 2048 }
+                  }
+                }, { headers: getHeaders(cleanId) });
+
+                const candidates = response.data?.response?.candidates;
+                if (candidates?.[0]?.content?.parts?.[0]?.text) return candidates[0].content.parts[0].text;
+                if (response.data?.content) return response.data.content;
+            } catch (err: any) {
+                lastError = err;
+                if (err.response?.status === 404) continue; // Try next model
+                throw err; // Stop if it's a different error
             }
         }
         
-        const candidates = response.data?.response?.candidates;
-        if (candidates?.[0]?.content?.parts?.[0]?.text) return candidates[0].content.parts[0].text;
-        if (response.data?.content) return response.data.content;
-        throw new Error("Empty response from Gemini CLI Gateway");
+        const errorData = lastError?.response?.data?.error || {};
+        const detail = errorData.message || lastError?.message || "Unknown error";
+        throw new Error(`Gemini OAuth (Official Protocol) Error: ${detail}`);
       } catch (e: any) {
         const errorData = e.response?.data?.error || {};
         const detail = errorData.message || e.message;
-        throw new Error(`Gemini OAuth (Official Protocol) Error: ${detail}`);
+        throw new Error(`Gemini OAuth (Handshake) Error: ${detail}`);
       }
     }
 
