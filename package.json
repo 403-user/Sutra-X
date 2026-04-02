@@ -1,0 +1,31 @@
+{
+  "name": "sutra-x",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "sutra-x": "./dist/cli/index.js"
+  },
+  "main": "index.js",
+  "scripts": {
+    "start": "node dist/cli/index.js",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/node": "^25.5.0",
+    "@types/open": "^6.1.0",
+    "esbuild": "^0.27.4",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.14.0",
+    "open": "^8.4.2"
+  }
+}

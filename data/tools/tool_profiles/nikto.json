@@ -1,0 +1,13 @@
+{
+  "name": "nikto",
+  "group": "vulnerability_scanning",
+  "definition": "Web server scanner.",
+  "typical_use": "Scan for dangerous files, outdated servers and other problems.",
+  "common_flags": [
+    "-h"
+  ],
+  "example": "nikto -h http://TARGET",
+  "installed": true,
+  "path": "/usr/bin/nikto",
+  "help_summary": "       -config+            Use this config file\n       -Display+           Turn on/off display outputs\n       -dbcheck            check database and other key files for syntax errors\n       -Format+            save file (-o) format\n       -Help               Extended help information\n       -host+              target host\n       -id+                Host authentication to use, format is id:pass or id:pass:realm\n       -list-plugins       List all available plugins\n       -output+            Write output to this file\n       -nossl              Disables using SSL\n       -no404              Disables 404 checks\n       -Plugins+           List of plugins to run (default: ALL)\n       -port+              Port to use (default 80)\n       -root+              Prepend root value to all requests, format is /directory \n       -ssl                Force ssl mode on port\n       -Tuning+            Scan tuning\n       -timeout+           Timeout for requests (default 10 seconds)\n       -update             Update databases and plugins from CIRT.net\n       -Version            Print plugin and database versions\n       -vhost+             Virtual host (for Host header)\n   \t\t+ requires a value\n\tNote: This is the short help output. Use -H for full help text."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sqlmap",
+  "group": "web_testing",
+  "definition": "Automated SQL injection tool.",
+  "typical_use": "Detect and exploit database vulnerabilities.",
+  "common_flags": [
+    "-u",
+    "--batch"
+  ],
+  "example": "sqlmap -u URL --batch",
+  "installed": true,
+  "path": "/usr/bin/sqlmap",
+  "help_summary": "        ___\n       __H__\n ___ ___[\"]_____ ___ ___  {1.8.4#stable}\n|_ -| . [.]     | .'| . |\n|___|_  [']_|_|_|__,|  _|\n      |_|V...       |_|   https://sqlmap.org\nUsage: python3 sqlmap [options]\nOptions:\n  -h, --help            Show basic help message and exit\n  -hh                   Show advanced help message and exit\n  --version             Show program's version number and exit\n  -v VERBOSE            Verbosity level: 0-6 (default 1)\n  Target:\n    At least one of these options has to be provided to define the\n    target(s)\n    -u URL, --url=URL   Target URL (e.g. \"http://www.site.com/vuln.php?id=1\")\n    -g GOOGLEDORK       Process Google dork results as target URLs\n  Request:\n    These options can be used to specify how to connect to the target URL\n    --data=DATA         Data string to be sent through POST (e.g. \"id=1\")\n    --cookie=COOKIE     HTTP Cookie header value (e.g. \"PHPSESSID=a8d127e..\")\n    --random-agent      Use randomly selected HTTP User-Agent header value\n    --proxy=PROXY       Use a proxy to connect to the target URL\n    --tor               Use Tor anonymity network\n    --check-tor         Check to see if Tor is used properly\n  Injection:\n    These options can be used to specify which parameters to test for,\n    provide custom injection payloads and optional tampering scripts\n    -p TESTPARAMETER    Testable parameter(s)\n    --dbms=DBMS         Force back-end DBMS to provided value\n  Detection:\n    These options can be used to customize the detection phase\n    --level=LEVEL       Level of tests to perform (1-5, default 1)\n    --risk=RISK         Risk of tests to perform (1-3, default 1)\n  Techniques:\n    These options can be used to tweak testing of specific SQL injection\n    techniques\n    --technique=TECH..  SQL injection techniques to use (default \"BEUSTQ\")\n  Enumeration:\n    These options can be used to enumerate the back-end database\n    management system information, structure and data contained in the\n    tables\n    -a, --all           Retrieve everything\n    -b, --banner        Retrieve DBMS banner\n    --current-user      Retrieve DBMS current user\n    --current-db        Retrieve DBMS current database\n    --passwords         Enumerate DBMS users password hashes\n    --dbs               Enumerate DBMS databases\n    --tables            Enumerate DBMS database tables\n    --columns           Enumerate DBMS database table columns"
+}

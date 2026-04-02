@@ -1,0 +1,13 @@
+{
+  "name": "searchsploit",
+  "group": "exploitation",
+  "definition": "Command-line search tool for Exploit-DB.",
+  "typical_use": "Find exploits for specific service versions.",
+  "common_flags": [
+    "--nmap"
+  ],
+  "example": "searchsploit apache 2.4",
+  "installed": true,
+  "path": "/usr/bin/searchsploit",
+  "help_summary": "Usage: Check example field."
+}

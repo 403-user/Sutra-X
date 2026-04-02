@@ -1,0 +1,16 @@
+{
+  "name": "gobuster",
+  "group": "web_testing",
+  "definition": "Tool to brute-force URIs, DNS subdomains and VHost names.",
+  "typical_use": "Find directories and subdomains.",
+  "common_flags": [
+    "dir",
+    "dns",
+    "-u",
+    "-w"
+  ],
+  "example": "gobuster dir -u http://TARGET -w wordlist.txt",
+  "installed": true,
+  "path": "/usr/bin/gobuster",
+  "help_summary": "Usage:\n  gobuster [command]\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  dir         Uses directory/file enumeration mode\n  dns         Uses DNS subdomain enumeration mode\n  fuzz        Uses fuzzing mode. Replaces the keyword FUZZ in the URL, Headers and the request body\n  gcs         Uses gcs bucket enumeration mode\n  help        Help about any command\n  s3          Uses aws bucket enumeration mode\n  tftp        Uses TFTP enumeration mode\n  version     shows the current version\n  vhost       Uses VHOST enumeration mode (you most probably want to use the IP address as the URL parameter)\nFlags:\n      --debug                 Enable debug output\n      --delay duration        Time each thread waits between requests (e.g. 1500ms)\n  -h, --help                  help for gobuster\n      --no-color              Disable color output\n      --no-error              Don't display errors\n  -z, --no-progress           Don't display progress\n  -o, --output string         Output file to write results to (defaults to stdout)\n  -p, --pattern string        File containing replacement patterns\n  -q, --quiet                 Don't print the banner and other noise\n  -t, --threads int           Number of concurrent threads (default 10)\n  -v, --verbose               Verbose output (errors)\n  -w, --wordlist string       Path to the wordlist. Set to - to use STDIN.\n      --wordlist-offset int   Resume from a given position in the wordlist (defaults to 0)\nUse \"gobuster [command] --help\" for more information about a command."
+}

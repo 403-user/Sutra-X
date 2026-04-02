@@ -1,0 +1,90 @@
+[
+  {
+    "name": "nmap",
+    "group": "reconnaissance",
+    "definition": "Network mapper for discovery and enumeration.",
+    "typical_use": "Identify live hosts and open ports.",
+    "common_flags": ["-sV", "-sC", "-Pn"],
+    "example": "nmap -sV TARGET"
+  },
+  {
+    "name": "subfinder",
+    "group": "reconnaissance",
+    "definition": "Fast subdomain discovery tool.",
+    "typical_use": "Find subdomains via passive sources.",
+    "common_flags": ["-d", "-silent"],
+    "example": "subfinder -d example.com"
+  },
+  {
+    "name": "ffuf",
+    "group": "web_testing",
+    "definition": "Fast web fuzzer for directory discovery.",
+    "typical_use": "Find hidden files and directories.",
+    "common_flags": ["-u", "-w"],
+    "example": "ffuf -u http://TARGET/FUZZ -w wordlist.txt"
+  },
+  {
+    "name": "gobuster",
+    "group": "web_testing",
+    "definition": "Tool to brute-force URIs, DNS subdomains and VHost names.",
+    "typical_use": "Find directories and subdomains.",
+    "common_flags": ["dir", "dns", "-u", "-w"],
+    "example": "gobuster dir -u http://TARGET -w wordlist.txt"
+  },
+  {
+    "name": "sqlmap",
+    "group": "web_testing",
+    "definition": "Automated SQL injection tool.",
+    "typical_use": "Detect and exploit database vulnerabilities.",
+    "common_flags": ["-u", "--batch"],
+    "example": "sqlmap -u URL --batch"
+  },
+  {
+    "name": "httpx",
+    "group": "web_testing",
+    "definition": "Fast HTTP toolkit for probing.",
+    "typical_use": "Check if subdomains are alive.",
+    "common_flags": ["-status-code", "-title"],
+    "example": "httpx -u URL -status-code"
+  },
+  {
+    "name": "whatweb",
+    "group": "web_testing",
+    "definition": "Next generation web scanner.",
+    "typical_use": "Identify technologies, CMS, and server versions.",
+    "common_flags": ["-a 3"],
+    "example": "whatweb -a 3 http://TARGET"
+  },
+  {
+    "name": "nuclei",
+    "group": "vulnerability_scanning",
+    "definition": "Template-based vulnerability scanner.",
+    "typical_use": "Scan for known CVEs and misconfigurations.",
+    "common_flags": ["-u", "-t"],
+    "example": "nuclei -u TARGET"
+  },
+  {
+    "name": "hydra",
+    "group": "password_attacks",
+    "definition": "Network login cracker.",
+    "typical_use": "Brute-force SSH, FTP, or HTTP logins.",
+    "common_flags": ["-l", "-P"],
+    "example": "hydra -l admin -P pass.txt ssh://TARGET"
+  },
+  {
+    "name": "searchsploit",
+    "group": "exploitation",
+    "definition": "Command-line search tool for Exploit-DB.",
+    "typical_use": "Find exploits for specific service versions.",
+    "common_flags": ["--nmap"],
+    "example": "searchsploit apache 2.4"
+  },
+  {
+    "name": "nikto",
+    "group": "vulnerability_scanning",
+    "definition": "Web server scanner.",
+    "typical_use": "Scan for dangerous files, outdated servers and other problems.",
+    "common_flags": ["-h"],
+    "example": "nikto -h http://TARGET"
+  }
+]

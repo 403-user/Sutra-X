@@ -1,0 +1,14 @@
+{
+  "name": "httpx",
+  "group": "web_testing",
+  "definition": "Fast HTTP toolkit for probing.",
+  "typical_use": "Check if subdomains are alive.",
+  "common_flags": [
+    "-status-code",
+    "-title"
+  ],
+  "example": "httpx -u URL -status-code",
+  "installed": true,
+  "path": "/usr/bin/httpx",
+  "help_summary": "                                    HTTPX 🦋                                    \n                         A next generation HTTP client.                         \nUsage: httpx <URL> [OPTIONS]                                                    \n -m, --method METHOD             Request method, such as GET, POST, PUT, PATCH, \n                                 DELETE, OPTIONS, HEAD.                         \n                                 [Default: GET, or POST if a request body is    \n                                 included]                                      \n -p, --params <NAME VALUE> ...   Query parameters to include in the request     \n                                 URL.                                           \n -c, --content TEXT              Byte content to include in the request body.   "
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "nmap",
+    "group": "reconnaissance",
+    "definition": "Network mapper for discovery and enumeration.",
+    "typical_use": "Identify live hosts and open ports.",
+    "common_flags": [
+      "-sV",
+      "-sC",
+      "-Pn"
+    ],
+    "example": "nmap -sV TARGET",
+    "installed": true,
+    "path": "/usr/bin/nmap",
+    "help_summary": "Nmap 7.94SVN ( https://nmap.org )\nUsage: nmap [Scan Type(s)] [Options] {target specification}\nTARGET SPECIFICATION:\n  Can pass hostnames, IP addresses, networks, etc.\n  Ex: scanme.nmap.org, microsoft.com/24, 192.168.0.1; 10.0.0-255.1-254\n  -iL <inputfilename>: Input from list of hosts/networks\n  -iR <num hosts>: Choose random targets\n  --exclude <host1[,host2][,host3],...>: Exclude hosts/networks\n  --excludefile <exclude_file>: Exclude list from file\nHOST DISCOVERY:\n  -sL: List Scan - simply list targets to scan\n  -sn: Ping Scan - disable port scan\n  -Pn: Treat all hosts as online -- skip host discovery\n  -PS/PA/PU/PY[portlist]: TCP SYN/ACK, UDP or SCTP discovery to given ports\n  -PE/PP/PM: ICMP echo, timestamp, and netmask request discovery probes\n  -PO[protocol list]: IP Protocol Ping\n  -n/-R: Never do DNS resolution/Always resolve [default: sometimes]\n  --dns-servers <serv1[,serv2],...>: Specify custom DNS servers\n  --system-dns: Use OS's DNS resolver\n  --traceroute: Trace hop path to each host\nSCAN TECHNIQUES:\n  -sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans\n  -sU: UDP Scan\n  -sN/sF/sX: TCP Null, FIN, and Xmas scans\n  --scanflags <flags>: Customize TCP scan flags\n  -sI <zombie host[:probeport]>: Idle scan\n  -sY/sZ: SCTP INIT/COOKIE-ECHO scans\n  -sO: IP protocol scan\n  -b <FTP relay host>: FTP bounce scan\nPORT SPECIFICATION AND SCAN ORDER:\n  -p <port ranges>: Only scan specified ports\n    Ex: -p22; -p1-65535; -p U:53,111,137,T:21-25,80,139,8080,S:9\n  --exclude-ports <port ranges>: Exclude the specified ports from scanning\n  -F: Fast mode - Scan fewer ports than the default scan\n  -r: Scan ports sequentially - don't randomize\n  --top-ports <number>: Scan <number> most common ports\n  --port-ratio <ratio>: Scan ports more common than <ratio>\nSERVICE/VERSION DETECTION:\n  -sV: Probe open ports to determine service/version info\n  --version-intensity <level>: Set from 0 (light) to 9 (try all probes)\n  --version-light: Limit to most likely probes (intensity 2)\n  --version-all: Try every single probe (intensity 9)\n  --version-trace: Show detailed version scan activity (for debugging)\nSCRIPT SCAN:\n  -sC: equivalent to --script=default\n  --script=<Lua scripts>: <Lua scripts> is a comma separated list of\n           directories, script-files or script-categories\n  --script-args=<n1=v1,[n2=v2,...]>: provide arguments to scripts\n  --script-args-file=filename: provide NSE script args in a file\n  --script-trace: Show all data sent and received"
+  },
+  {
+    "name": "ffuf",
+    "group": "web_testing",
+    "definition": "Fast web fuzzer for directory discovery.",
+    "typical_use": "Find hidden files and directories.",
+    "common_flags": [
+      "-u",
+      "-w"
+    ],
+    "example": "ffuf -u http://TARGET/FUZZ -w wordlist.txt",
+    "installed": true,
+    "path": "/usr/bin/ffuf",
+    "help_summary": "Fuzz Faster U Fool - v2.1.0-dev\nHTTP OPTIONS:\n  -H                  Header `\"Name: Value\"`, separated by colon. Multiple -H flags are accepted.\n  -X                  HTTP method to use\n  -b                  Cookie data `\"NAME1=VALUE1; NAME2=VALUE2\"` for copy as curl functionality.\n  -cc                 Client cert for authentication. Client key needs to be defined as well for this to work\n  -ck                 Client key for authentication. Client certificate needs to be defined as well for this to work\n  -d                  POST data\n  -http2              Use HTTP2 protocol (default: false)\n  -ignore-body        Do not fetch the response content. (default: false)\n  -r                  Follow redirects (default: false)\n  -raw                Do not encode URI (default: false)\n  -recursion          Scan recursively. Only FUZZ keyword is supported, and URL (-u) has to end in it. (default: false)\n  -recursion-depth    Maximum recursion depth. (default: 0)\n  -recursion-strategy Recursion strategy: \"default\" for a redirect based, and \"greedy\" to recurse on all matches (default: default)\n  -replay-proxy       Replay matched requests using this proxy.\n  -sni                Target TLS SNI, does not support FUZZ keyword\n  -timeout            HTTP request timeout in seconds. (default: 10)\n  -u                  Target URL\n  -x                  Proxy URL (SOCKS5 or HTTP). For example: http://127.0.0.1:8080 or socks5://127.0.0.1:8080\nGENERAL OPTIONS:\n  -V                  Show version information. (default: false)\n  -ac                 Automatically calibrate filtering options (default: false)\n  -acc                Custom auto-calibration string. Can be used multiple times. Implies -ac\n  -ach                Per host autocalibration (default: false)\n  -ack                Autocalibration keyword (default: FUZZ)\n  -acs                Custom auto-calibration strategies. Can be used multiple times. Implies -ac\n  -c                  Colorize output. (default: false)\n  -config             Load configuration from a file\n  -json               JSON output, printing newline-delimited JSON records (default: false)\n  -maxtime            Maximum running time in seconds for entire process. (default: 0)\n  -maxtime-job        Maximum running time in seconds per job. (default: 0)\n  -noninteractive     Disable the interactive console functionality (default: false)\n  -p                  Seconds of `delay` between requests, or a range of random delay. For example \"0.1\" or \"0.1-2.0\"\n  -rate               Rate of requests per second (default: 0)\n  -s                  Do not print additional information (silent mode) (default: false)\n  -sa                 Stop on all error cases. Implies -sf and -se. (default: false)\n  -scraperfile        Custom scraper file path\n  -scrapers           Active scraper groups (default: all)\n  -se                 Stop on spurious errors (default: false)\n  -search             Search for a FFUFHASH payload from ffuf history\n  -sf                 Stop when > 95% of responses return 403 Forbidden (default: false)\n  -t                  Number of concurrent threads. (default: 40)\n  -v                  Verbose output, printing full URL and redirect location (if any) with the results. (default: false)\nMATCHER OPTIONS:\n  -mc                 Match HTTP status codes, or \"all\" for everything. (default: 200-299,301,302,307,401,403,405,500)\n  -ml                 Match amount of lines in response\n  -mmode              Matcher set operator. Either of: and, or (default: or)\n  -mr                 Match regexp\n  -ms                 Match HTTP response size"
+  },
+  {
+    "name": "gobuster",
+    "group": "web_testing",
+    "definition": "Tool to brute-force URIs, DNS subdomains and VHost names.",
+    "typical_use": "Find directories and subdomains.",
+    "common_flags": [
+      "dir",
+      "dns",
+      "-u",
+      "-w"
+    ],
+    "example": "gobuster dir -u http://TARGET -w wordlist.txt",
+    "installed": true,
+    "path": "/usr/bin/gobuster",
+    "help_summary": "Usage:\n  gobuster [command]\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  dir         Uses directory/file enumeration mode\n  dns         Uses DNS subdomain enumeration mode\n  fuzz        Uses fuzzing mode. Replaces the keyword FUZZ in the URL, Headers and the request body\n  gcs         Uses gcs bucket enumeration mode\n  help        Help about any command\n  s3          Uses aws bucket enumeration mode\n  tftp        Uses TFTP enumeration mode\n  version     shows the current version\n  vhost       Uses VHOST enumeration mode (you most probably want to use the IP address as the URL parameter)\nFlags:\n      --debug                 Enable debug output\n      --delay duration        Time each thread waits between requests (e.g. 1500ms)\n  -h, --help                  help for gobuster\n      --no-color              Disable color output\n      --no-error              Don't display errors\n  -z, --no-progress           Don't display progress\n  -o, --output string         Output file to write results to (defaults to stdout)\n  -p, --pattern string        File containing replacement patterns\n  -q, --quiet                 Don't print the banner and other noise\n  -t, --threads int           Number of concurrent threads (default 10)\n  -v, --verbose               Verbose output (errors)\n  -w, --wordlist string       Path to the wordlist. Set to - to use STDIN.\n      --wordlist-offset int   Resume from a given position in the wordlist (defaults to 0)\nUse \"gobuster [command] --help\" for more information about a command."
+  },
+  {
+    "name": "sqlmap",
+    "group": "web_testing",
+    "definition": "Automated SQL injection tool.",
+    "typical_use": "Detect and exploit database vulnerabilities.",
+    "common_flags": [
+      "-u",
+      "--batch"
+    ],
+    "example": "sqlmap -u URL --batch",
+    "installed": true,
+    "path": "/usr/bin/sqlmap",
+    "help_summary": "        ___\n       __H__\n ___ ___[\"]_____ ___ ___  {1.8.4#stable}\n|_ -| . [.]     | .'| . |\n|___|_  [']_|_|_|__,|  _|\n      |_|V...       |_|   https://sqlmap.org\nUsage: python3 sqlmap [options]\nOptions:\n  -h, --help            Show basic help message and exit\n  -hh                   Show advanced help message and exit\n  --version             Show program's version number and exit\n  -v VERBOSE            Verbosity level: 0-6 (default 1)\n  Target:\n    At least one of these options has to be provided to define the\n    target(s)\n    -u URL, --url=URL   Target URL (e.g. \"http://www.site.com/vuln.php?id=1\")\n    -g GOOGLEDORK       Process Google dork results as target URLs\n  Request:\n    These options can be used to specify how to connect to the target URL\n    --data=DATA         Data string to be sent through POST (e.g. \"id=1\")\n    --cookie=COOKIE     HTTP Cookie header value (e.g. \"PHPSESSID=a8d127e..\")\n    --random-agent      Use randomly selected HTTP User-Agent header value\n    --proxy=PROXY       Use a proxy to connect to the target URL\n    --tor               Use Tor anonymity network\n    --check-tor         Check to see if Tor is used properly\n  Injection:\n    These options can be used to specify which parameters to test for,\n    provide custom injection payloads and optional tampering scripts\n    -p TESTPARAMETER    Testable parameter(s)\n    --dbms=DBMS         Force back-end DBMS to provided value\n  Detection:\n    These options can be used to customize the detection phase\n    --level=LEVEL       Level of tests to perform (1-5, default 1)\n    --risk=RISK         Risk of tests to perform (1-3, default 1)\n  Techniques:\n    These options can be used to tweak testing of specific SQL injection\n    techniques\n    --technique=TECH..  SQL injection techniques to use (default \"BEUSTQ\")\n  Enumeration:\n    These options can be used to enumerate the back-end database\n    management system information, structure and data contained in the\n    tables\n    -a, --all           Retrieve everything\n    -b, --banner        Retrieve DBMS banner\n    --current-user      Retrieve DBMS current user\n    --current-db        Retrieve DBMS current database\n    --passwords         Enumerate DBMS users password hashes\n    --dbs               Enumerate DBMS databases\n    --tables            Enumerate DBMS database tables\n    --columns           Enumerate DBMS database table columns"
+  },
+  {
+    "name": "httpx",
+    "group": "web_testing",
+    "definition": "Fast HTTP toolkit for probing.",
+    "typical_use": "Check if subdomains are alive.",
+    "common_flags": [
+      "-status-code",
+      "-title"
+    ],
+    "example": "httpx -u URL -status-code",
+    "installed": true,
+    "path": "/usr/bin/httpx",
+    "help_summary": "                                    HTTPX 🦋                                    \n                         A next generation HTTP client.                         \nUsage: httpx <URL> [OPTIONS]                                                    \n -m, --method METHOD             Request method, such as GET, POST, PUT, PATCH, \n                                 DELETE, OPTIONS, HEAD.                         \n                                 [Default: GET, or POST if a request body is    \n                                 included]                                      \n -p, --params <NAME VALUE> ...   Query parameters to include in the request     \n                                 URL.                                           \n -c, --content TEXT              Byte content to include in the request body.   "
+  },
+  {
+    "name": "whatweb",
+    "group": "web_testing",
+    "definition": "Next generation web scanner.",
+    "typical_use": "Identify technologies, CMS, and server versions.",
+    "common_flags": [
+      "-a 3"
+    ],
+    "example": "whatweb -a 3 http://TARGET",
+    "installed": true,
+    "path": "/usr/bin/whatweb",
+    "help_summary": "\u001b[1m\u001b[34m\n.$$$     $.                                   .$$$     $.\n$$$$     $$. .$$$  $$$ .$$$$$$.  .$$$$$$$$$$. $$$$     $$. .$$$$$$$. .$$$$$$.\n$ $$     $$$ $ $$  $$$ $ $$$$$$. $$$$$ $$$$$$ $ $$     $$$ $ $$   $$ $ $$$$$$.\n$ `$     $$$ $ `$  $$$ $ `$  $$$ $$' $ `$ `$$ $ `$     $$$ $ `$      $ `$  $$$'\n$. $     $$$ $. $$$$$$ $. $$$$$$ `$  $. $  :' $. $     $$$ $. $$$$   $. $$$$$.\n$::$  .  $$$ $::$  $$$ $::$  $$$     $::$     $::$  .  $$$ $::$      $::$  $$$$\n$;;$ $$$ $$$ $;;$  $$$ $;;$  $$$     $;;$     $;;$ $$$ $$$ $;;$      $;;$  $$$$\n$$$$$$ $$$$$ $$$$  $$$ $$$$  $$$     $$$$     $$$$$$ $$$$$ $$$$$$$$$ $$$$$$$$$'\n\u001b[0m"
+  },
+  {
+    "name": "hydra",
+    "group": "password_attacks",
+    "definition": "Network login cracker.",
+    "typical_use": "Brute-force SSH, FTP, or HTTP logins.",
+    "common_flags": [
+      "-l",
+      "-P"
+    ],
+    "example": "hydra -l admin -P pass.txt ssh://TARGET",
+    "installed": true,
+    "path": "/usr/bin/hydra",
+    "help_summary": "Help extraction failed."
+  },
+  {
+    "name": "searchsploit",
+    "group": "exploitation",
+    "definition": "Command-line search tool for Exploit-DB.",
+    "typical_use": "Find exploits for specific service versions.",
+    "common_flags": [
+      "--nmap"
+    ],
+    "example": "searchsploit apache 2.4",
+    "installed": true,
+    "path": "/usr/bin/searchsploit",
+    "help_summary": "Usage: Check example field."
+  },
+  {
+    "name": "nikto",
+    "group": "vulnerability_scanning",
+    "definition": "Web server scanner.",
+    "typical_use": "Scan for dangerous files, outdated servers and other problems.",
+    "common_flags": [
+      "-h"
+    ],
+    "example": "nikto -h http://TARGET",
+    "installed": true,
+    "path": "/usr/bin/nikto",
+    "help_summary": "       -config+            Use this config file\n       -Display+           Turn on/off display outputs\n       -dbcheck            check database and other key files for syntax errors\n       -Format+            save file (-o) format\n       -Help               Extended help information\n       -host+              target host\n       -id+                Host authentication to use, format is id:pass or id:pass:realm\n       -list-plugins       List all available plugins\n       -output+            Write output to this file\n       -nossl              Disables using SSL\n       -no404              Disables 404 checks\n       -Plugins+           List of plugins to run (default: ALL)\n       -port+              Port to use (default 80)\n       -root+              Prepend root value to all requests, format is /directory \n       -ssl                Force ssl mode on port\n       -Tuning+            Scan tuning\n       -timeout+           Timeout for requests (default 10 seconds)\n       -update             Update databases and plugins from CIRT.net\n       -Version            Print plugin and database versions\n       -vhost+             Virtual host (for Host header)\n   \t\t+ requires a value\n\tNote: This is the short help output. Use -H for full help text."
+  }
+]

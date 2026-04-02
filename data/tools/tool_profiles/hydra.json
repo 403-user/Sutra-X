@@ -1,0 +1,14 @@
+{
+  "name": "hydra",
+  "group": "password_attacks",
+  "definition": "Network login cracker.",
+  "typical_use": "Brute-force SSH, FTP, or HTTP logins.",
+  "common_flags": [
+    "-l",
+    "-P"
+  ],
+  "example": "hydra -l admin -P pass.txt ssh://TARGET",
+  "installed": true,
+  "path": "/usr/bin/hydra",
+  "help_summary": "Help extraction failed."
+}
